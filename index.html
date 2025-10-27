@@ -4,129 +4,262 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Портфоліо Перекладача</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      background-color: #f5f5f5;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background-color: #2c3e50;
-      color: white;
-      padding: 1rem;
-      text-align: center;
-    }
-    nav {
-      background-color: #34495e;
-      padding: 0.5rem 0;
-    }
-    nav .width-800{
-      max-width: 800px;
-      display: flex;
-      justify-content: flex-start;
-      gap: 2rem;
-      margin: 0.5rem auto;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 25px;
-    }
-    nav a:hover {
-      text-decoration: underline;
-    }
-    main {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-    .project {
-      background-color: white;
-      border-left: 5px solid #2980b9;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    .project.green {
-      border-left: 5px solid green;
-    }
-    .project.orange {
-      border-left: 5px solid orange;
-    }
-    .project h3 {
-      margin-top: 0;
-    }
-    .links a {
-      display: inline-block;
-      margin-right: 1rem;
-    }
-    footer {
-      text-align: center;
-      padding: 1rem;
-      background-color: #ecf0f1;
-      margin-top: 2rem;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <nav>
     <div class="width-800">
-      <a href="index.html">Команда Веселий Кавун</a>
+      <div class="header-title">Кавунові переклади</div>
+      <div class="header-links">
+	      <div class="header-link tg">
+		      <a href="https://t.me/kavynovi_pereklady" target="_blank"><img src="telegram.svg" /></a>
+		  </div>
+		  <div class="header-link">
+		      <a href="https://send.monobank.ua/jar/5s95wNxAj1" target="_blank"><img src="gift.svg" /></a>
+		  </div>
+	  </div>
     </div>
   </nav>
   <main>
-    <h1>Портфоліо:</h1>
-    <section class="project green">
-      <h3>Переклад гри <a href="https://store.steampowered.com/app/1080020/Electrician_Simulator/" target="_blank">Electrician Simulator</a></h3>
-      <p><b>Статус: Завершено</b></p>
-      <p><b>Кількість слів: 16738</b></p>
-      <div class="links">
-        <p>
-          <b><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3467627445" target="_blank">Посібник Steam</a></b>
-        </p>
-      </div>
-    </section>
-    <section class="project green">
-      <h3>Переклад гри <a href="https://store.steampowered.com/app/751780/Forager/" target="_blank">Forager</a></h3>
-      <p><b>Статус: Завершено</b></p>
-      <p><b>Кількість слів: 6684</b></p>
-      <div class="links">
-        <p>
-          <b><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3494353891" target="_blank">Посібник Steam</a></b>
-        </p>
-      </div>
-    </section>
-    <section class="project green">
-      <h3>Переклад гри <a href="https://store.steampowered.com/app/3431040/Thats_not_my_Neighbor/" target="_blank">That's not my Neighbor</a></h3>
-      <p><b>Статус: Завершено</b></p>
-      <p><b>Кількість слів: 3303</b></p>
-      <div class="links">
-        <p>
-          <b><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3511832097" target="_blank">Посібник Steam</a></b>
-        </p>
-      </div>
-    </section>
-    <section class="project green">
-      <h3>Переклад гри <a href="https://store.steampowered.com/app/3483740/Cast_n_Chill/" target="_blank">Cast n Chill</a></h3>
-      <p><b>Статус: Завершено</b></p>
-      <p><b>Кількість слів: 2100</b></p>
-      <div class="links">
-        <p>
-          <b><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3518591575" target="_blank">Посібник Steam</a></b>
-        </p>
-      </div>
-    </section>
-    <h1>Контакти:</h1>
-    <section class="project">
-      <p><b><a href="https://t.me/kavunteam" target="_blank">Канал Telegram</a></b></p>
-      <p><b><a href="https://discord.com/invite/d9vXZrQYkQ" target="_blank">Discord</a></b></p>
-      <p><b><a href="https://send.monobank.ua/jar/5s95wNxAj1" target="_blank">Підтримати</a></b></p>
+    <h1 class="section-title">Ігри</h1>
+	<div class="projects-list">
+		<section class="project">
+		  <div class="image-bg-wrapper">
+		      <img class="image-bg" src="proj_1.jpg" />
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/1080020/Electrician_Simulator/" target="_blank">Electrician Simulator</a> та доповнення <a href="https://store.steampowered.com/app/2329870/Electrician_Simulator__Smart_Devices/" target="_blank">Smart Devices</a></div>
+			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти.</div>
+			  <div class="proj-count">Кількість слів: 16738</div>
+			  <div class="links">
+				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3467627445" target="_blank">Посібник Steam</a> • 
+				<a href="https://kuli.com.ua/electrician-simulator" target="_blank">Кулі</a>
+			  </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="image-bg-wrapper">
+		      <img class="image-bg" src="proj_2.jpg" />
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/751780/Forager/" target="_blank">Forager</a></div>
+			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Повністю перемальовано шрифти.</div>
+			  <div class="proj-count">Кількість слів: 6684</div>
+			  <div class="links">
+				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3494353891" target="_blank">Посібник Steam</a> • 
+				<a href="https://kuli.com.ua/forager" target="_blank">Кулі</a>
+			  </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="image-bg-wrapper">
+		      <img class="image-bg" src="proj_3.jpg" />
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/3431040/Thats_not_my_Neighbor/" target="_blank">That's not my Neighbor</a></div>
+			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Додана окрема українська локалізація.</div>
+			  <div class="proj-count">Кількість слів: 3303</div>
+			  <div class="links">
+				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3511832097" target="_blank">Посібник Steam</a> • 
+				<a href="https://kuli.com.ua/thats-not-my-neighbor" target="_blank">Кулі</a>
+			  </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="image-bg-wrapper">
+		      <img class="image-bg" src="proj_4.jpg" />
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/3483740/Cast_n_Chill/" target="_blank">Cast n Chill</a></div>
+			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти.</div>
+			  <div class="proj-count">Кількість слів: 2100</div>
+			  <div class="links">
+				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3518591575" target="_blank">Посібник Steam</a> • 
+				<a href="https://kuli.com.ua/cast-n-chill" target="_blank">Кулі</a>
+			  </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="image-bg-wrapper">
+		      <img class="image-bg" src="proj_5.jpg" />
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/783940/Forgotten_Hill_Mementoes/" target="_blank">Forgotten Hill Mementoes</a></div>
+			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Перероблено текстури.</div>
+			  <div class="proj-count">Кількість слів: 2460</div>
+			  <div class="links">
+				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3528811038" target="_blank">Посібник Steam</a> • 
+				<a href="https://kuli.com.ua/forgotten-hill-mementoes" target="_blank">Кулі</a>
+			  </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="image-bg-wrapper">
+		      <img class="image-bg" src="proj_6.jpg" />
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/1133930/Forgotten_Hill_Disillusion/" target="_blank">Forgotten Hill Disillusion</a></div>
+			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Перероблено текстури.</div>
+			  <div class="proj-count">Кількість слів: 7264</div>
+			  <div class="links">
+				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3535371832" target="_blank">Посібник Steam</a> • 
+				<a href="https://kuli.com.ua/forgotten-hill-disillusion" target="_blank">Кулі</a>
+			  </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="image-bg-wrapper">
+		      <img class="image-bg" src="proj_7.jpg" />
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/1425130/Forgotten_Hill_First_Steps/" target="_blank">Forgotten Hill: First Steps</a></div>
+			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Перероблено текстури.</div>
+			  <div class="proj-count">Кількість слів: 4635</div>
+			  <div class="links">
+				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3542760202" target="_blank">Посібник Steam</a> • 
+				<a href="https://kuli.com.ua/forgotten-hill-first-steps" target="_blank">Кулі</a>
+			  </div>
+		  </div>
+		</section>
+	</div>
+	
+	<h1 class="section-title stickers">Наліпки Telegram</h1>
+	<div class="projects-list stickers">
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="1.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/Spiderman_By_KavynoviPereklady" target="_blank">Людина-павук</a>
+		      </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="2.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/JoJo_By_KavynoviPereklady" target="_blank">ДжоДжо</a>
+		      </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="3.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/Jim_Carrey_By_KavynoviPereklady" target="_blank">Джим Керрі</a>
+		      </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="4.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/The_Dark_Knight_By_KavynoviPereklady" target="_blank">Темний лицар</a>
+		      </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="5.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/Baby_Groot_By_KavynoviPerek" target="_blank">Малюк Ґрут</a>
+		      </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="6.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/The_Office_By_KavynoviPereklady" target="_blank">Офіс</a>
+		      </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="7.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/One_Piece_By_KavynoviPereklady" target="_blank">Ван Піс</a>
+		      </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="9.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/Star_Wars_By_KavynoviPereklady" target="_blank">Зоряні війни</a>
+		      </div>
+		  </div>
+		</section>
+		<section class="project">
+		  <div class="video-wrapper">
+		      <video autoplay loop muted>
+			     <source src="8.webm" type="video/webm">
+			     Your browser does not support the video tag.
+			  </video>
+		  </div> 
+		  <div class="proj-info">
+			  <div class="proj-title">
+			     <a href="https://t.me/addstickers/Cartoons_By_KavynoviPereklady" target="_blank">Мультики</a>
+		      </div>
+		  </div>
+		</section>
+	</div>
+	
+	<h1 class="section-title contacts">Контакти</h1>
+    <section class="project contacts">
+	  <div class="proj-info">
+          <p>
+		      <img src="telegram.svg" />
+			  <a href="https://t.me/kavynovi_pereklady" target="_blank">Канал Telegram</a>
+	      </p>
+          <p>
+		      <img src="gift.svg" />
+		      <a href="https://send.monobank.ua/jar/5s95wNxAj1" target="_blank">Підтримати</a>
+		  </p>
+	  </div>
     </section>
   </main>
   <footer>
-    &copy; 2025 Команда Веселий Кавун. Усі права захищено.
+    &copy; 2025 Кавунові переклади. Усі права захищено.
   </footer>
 </body>
 </html>
