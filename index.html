@@ -1,279 +1,1081 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Портфоліо Перекладача</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Олена Ковальчук — перекладачка ігор</title>
+<style>
+  :root{
+    --bg:#0d0f13;
+    --bg-soft:#11151b;
+    --card:#161a21;
+    --line:#242b36;
+    --text:#e8ecf3;
+    --muted:#8b95a7;
+    --accent:#7aa2ff;
+    --accent-2:#a48cff;
+    --ok:#4ade80;
+    --warn:#fbbf24;
+    --pause:#f87171;
+    --plan:#94a3b8;
+    --radius:16px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+  }
+  body::before{
+    content:'';
+    position:fixed;inset:-20% 0 auto 0;height:560px;
+    background:
+      radial-gradient(50% 60% at 18% 0%, rgba(122,162,255,.16), transparent 70%),
+      radial-gradient(45% 55% at 82% 5%, rgba(164,140,255,.13), transparent 70%);
+    pointer-events:none;z-index:0;
+  }
+  body.locked{overflow:hidden}
+
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto;position:relative;z-index:1}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:30;
+    background:rgba(13,15,19,.78);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:12px 0;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex-shrink:1}
+  .logo{
+    width:42px;height:42px;flex:0 0 42px;border-radius:12px;
+    display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em;
+    background:linear-gradient(135deg,#5b7cfa,#a48cff);color:#fff;
+    box-shadow:0 8px 22px -10px rgba(122,162,255,.9);
+  }
+  .logo img{
+	object-fit: cover;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+  }
+  .brand h1{font-size:15px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand p{font-size:12px;margin:2px 0 0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .header-actions{
+    display:flex;align-items:center;gap:8px;flex-shrink:0;
+  }
+  .hbtn{
+    display:inline-flex;align-items:center;gap:7px;
+    height:38px;padding:0 13px;border-radius:10px;
+    font-size:13px;font-weight:500;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);color:var(--text);
+    transition:.2s;white-space:nowrap;
+    font-family:inherit;
+  }
+  .hbtn svg{width:16px;height:16px;flex-shrink:0}
+  .hbtn:hover{background:#1d232c;border-color:#3a4454;transform:translateY(-1px)}
+  .hbtn.primary{
+    background:linear-gradient(135deg,#8fb0ff,#b9a5ff);
+    border-color:transparent;color:#0d0f13;font-weight:600;
+    padding:0 15px;
+  }
+  .hbtn span{    padding-bottom: 2px;}
+  .hbtn.primary:hover{box-shadow:0 12px 26px -14px rgba(150,170,255,.9)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:52px 0 8px}
+  .hero h2{
+    font-size:clamp(26px,4.2vw,42px);line-height:1.15;margin:0 0 14px;font-weight:800;
+    letter-spacing:-.02em;
+  }
+  .hero h2 em{
+    font-style:normal;
+    background:linear-gradient(120deg,#8fb0ff,#b9a5ff 60%,#7ee0c4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);margin:0;max-width:640px;font-size:15px;line-height:1.65}
+
+  /* ---------- Stats (animated) ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;margin-top:30px;
+  }
+  .stat{
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+    padding:20px 22px;
+    border-radius:18px;
+    border:1px solid var(--line);
+    background:linear-gradient(160deg,#171d26,#12161d);
+    transition:transform .3s cubic-bezier(.32,.72,0,1), border-color .3s, box-shadow .3s;
+  }
+  .stat:hover{
+    transform:translateY(-3px);
+    border-color:#39465a;
+    box-shadow:0 24px 44px -30px rgba(0,0,0,.95);
+  }
+  .stat::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--sc),var(--accent-2),transparent);
+    background-size:200% 100%;
+    animation:statSweep 4.5s linear infinite;
+  }
+  .stat::after{
+    content:'';position:absolute;width:150px;height:150px;border-radius:50%;
+    top:-72px;right:-52px;pointer-events:none;
+    background:radial-gradient(circle,var(--sc),transparent 68%);
+    opacity:.22;filter:blur(12px);
+    animation:statPulse 6s ease-in-out infinite;
+  }
+  @keyframes statSweep{ to{ background-position:200% 0 } }
+  @keyframes statPulse{
+    0%,100%{opacity:.16;transform:scale(1)}
+    50%{opacity:.34;transform:scale(1.18)}
+  }
+
+  .stat-top{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:10px;position:relative;z-index:1;
+  }
+  .stat-icon{
+    width:44px;height:44px;flex:0 0 44px;border-radius:12px;
+    display:grid;place-items:center;
+    color:var(--sc);
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 0 26px -10px var(--sc);
+  }
+  .stat-icon svg{width:22px;height:22px}
+
+  .stat-num{
+    display:block;
+    font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#ffffff,var(--sc));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat-label{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;position:relative;z-index:1}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+    padding:34px 0 22px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font:inherit;font-size:13px;font-weight:500;cursor:pointer;
+    padding:8px 14px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+    transition:.2s;display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip:hover{color:var(--text);border-color:#3a4454}
+  .chip.active{background:#1e2836;border-color:#4a6bb5;color:#cfdcff}
+  .chip .count{font-size:11px;opacity:.7}
+
+  .search{
+    font:inherit;font-size:13px;color:var(--text);
+    background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:10px 14px;min-width:210px;outline:none;transition:.2s;
+  }
+  .search::placeholder{color:#5f6b7d}
+  .search:focus{border-color:#4a6bb5;box-shadow:0 0 0 3px rgba(122,162,255,.12)}
+
+  /* ---------- Grid ---------- */
+  .grid{
+    display:grid;gap:18px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    padding-bottom:60px;
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+    transition:transform .25s cubic-bezier(.4,0,.2,1), border-color .25s, box-shadow .25s;
+    outline:none;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-4px);border-color:#3d4a5e;
+    box-shadow:0 22px 44px -24px rgba(0,0,0,.95);
+  }
+  .card:focus-visible{box-shadow:0 0 0 3px rgba(122,162,255,.35)}
+
+  /* ---- Cover (16/7) ---- */
+  .cover{
+    position:relative;overflow:hidden;aspect-ratio:16/7;
+    background:linear-gradient(135deg,var(--c1,#252c37),var(--c2,#3a4454));
+  }
+  .cover img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s cubic-bezier(.32,.72,0,1);
+  }
+  .card:hover .cover img,.card:focus-visible .cover img{transform:scale(1.07)}
+
+  .cover-shade{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(6,8,11,0) 40%,rgba(6,8,11,.7));
+    opacity:.85;transition:.3s;
+  }
+  .card:hover .cover-shade{
+    opacity:1;
+    background:linear-gradient(180deg,rgba(6,8,11,.28) 0%,rgba(6,8,11,.82));
+  }
+
+  .badge{
+    position:absolute;top:10px;right:10px;z-index:3;
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;
+    background:rgba(9,12,16,.72);border:1px solid rgba(255,255,255,.14);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .badge i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+
+  [data-status="done"]{color:var(--ok)}
+  [data-status="progress"]{color:var(--warn)}
+  [data-status="paused"]{color:var(--pause)}
+  [data-status="planned"]{color:var(--plan)}
+
+  .open-pill{
+    position:absolute;left:50%;top:50%;z-index:3;pointer-events:none;
+    transform:translate(-50%,-38%);
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:600;color:#0b0e13;
+    background:rgba(255,255,255,.95);
+    padding:9px 16px;border-radius:999px;
+    opacity:0;transition:opacity .26s, transform .26s cubic-bezier(.32,.72,0,1);
+    box-shadow:0 10px 26px -12px rgba(0,0,0,.85);
+    white-space:nowrap;
+  }
+  .open-pill svg{width:13px;height:13px}
+  .card:hover .open-pill,.card:focus-visible .open-pill{
+    opacity:1;transform:translate(-50%,-50%);
+  }
+
+  /* ---- Card body ---- */
+  .card-body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}
+  .card-body h3{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:12px;color:var(--muted);margin:0}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .row b{color:var(--text);font-size:12px;white-space:nowrap}
+  .bar{height:6px;border-radius:99px;background:#0a0d11;border:1px solid #1d232d;overflow:hidden}
+  .bar i{
+    display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    transition:width .7s cubic-bezier(.4,0,.2,1);
+  }
+  .card[data-status="done"] .bar i{background:linear-gradient(90deg,#34d399,#4ade80)}
+  .card[data-status="paused"] .bar i{background:linear-gradient(90deg,#f87171,#fca5a5)}
+  .card[data-status="planned"] .bar i{background:linear-gradient(90deg,#64748b,#94a3b8)}
+
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .link{
+    font-size:11px;color:var(--muted);text-decoration:none;
+    border:1px solid var(--line);padding:4px 9px;border-radius:8px;
+    transition:.2s;white-space:nowrap;line-height:1.5;
+  }
+  .link:hover{color:var(--text);border-color:#3a4454;background:#1d232c}
+
+  .empty{text-align:center;color:var(--muted);padding:70px 20px;font-size:14px;display:none}
+  .empty.show{display:block}
+
+  /* ---------- Overlay + Panel ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(4,6,9,.62);
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  .overlay.open{opacity:1;pointer-events:auto}
+
+  .panel{
+    position:fixed;top:0;right:0;z-index:60;
+    width:min(560px,100%);height:100dvh;
+    background:var(--bg-soft);
+    border-left:1px solid var(--line);
+    box-shadow:-30px 0 70px -30px rgba(0,0,0,.9);
+    transform:translateX(102%);
+    transition:transform .38s cubic-bezier(.32,.72,0,1);
+    display:flex;flex-direction:column;
+  }
+  .panel.open{transform:none}
+
+  .panel-scroll{overflow-y:auto;overscroll-behavior:contain;flex:1}
+  .panel-scroll::-webkit-scrollbar{width:9px}
+  .panel-scroll::-webkit-scrollbar-thumb{background:#2a3240;border-radius:9px;border:2px solid var(--bg-soft)}
+
+  .close-btn{
+    position:absolute;top:12px;right:12px;z-index:5;
+    width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;
+    background:rgba(9,12,16,.72);border:1px solid rgba(255,255,255,.14);
+    color:#fff;font-size:16px;line-height:1;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:.2s;
+  }
+  .close-btn:hover{background:rgba(255,255,255,.16);transform:rotate(90deg)}
+
+  /* Slider (16/9 — щоб відео лягало рівно) */
+  .slider{position:relative;overflow:hidden;aspect-ratio:16/9;background:#05070a;touch-action:pan-y}
+  .slider-track{display:flex;height:100%;transition:transform .42s cubic-bezier(.32,.72,0,1)}
+  .slide{flex:0 0 100%;height:100%;position:relative;display:grid;place-items:center;overflow:hidden}
+  .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .slide::after{
+    content:'';position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(4,6,9,.1) 40%,rgba(4,6,9,.65));
+  }
+  .slide span{
+    position:relative;z-index:2;
+    font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,255,255,.94);
+    background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.16);
+    padding:7px 14px;border-radius:999px;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+
+  /* відео-слайд */
+  .slide iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:0}
+  .slide.is-video::after{display:none}
+  .slide.is-video span{display:none}
+
+  .nav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+    width:36px;height:36px;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;font-size:20px;line-height:1;
+    background:rgba(9,12,16,.62);border:1px solid rgba(255,255,255,.16);color:#fff;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:.2s;
+  }
+  .nav:hover{background:rgba(255,255,255,.2)}
+  .nav.prev{left:10px}
+  .nav.next{right:10px}
+  .dots{position:absolute;bottom:10px;left:0;right:0;z-index:3;display:flex;gap:6px;justify-content:center}
+  .dot{
+    width:7px;height:7px;border-radius:50%;padding:0;cursor:pointer;
+    border:none;background:rgba(255,255,255,.35);transition:.25s;
+  }
+  .dot.active{background:#fff;width:20px;border-radius:99px}
+
+  /* Panel body */
+  .panel-body{padding:22px 22px 44px;display:flex;flex-direction:column;gap:18px}
+  .panel-body h2{font-size:23px;margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .panel-sub{font-size:13px;color:var(--muted);margin:-10px 0 0}
+
+  .status-pill{
+    display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+    font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;
+    background:#141a23;border:1px solid var(--line);
+  }
+  .status-pill i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+
+  .big-progress{display:flex;flex-direction:column;gap:8px}
+  .big-progress .row{font-size:12px}
+  .big-progress .bar{height:8px}
+
+  .desc{font-size:14px;line-height:1.7;color:#c3ccda;margin:0}
+
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{
+    font-size:11.5px;color:#b6c2d4;background:#151b24;
+    border:1px solid var(--line);padding:5px 10px;border-radius:8px;
+  }
+
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+  .meta div{background:#141a22;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .meta dt{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f7b8d;margin:0 0 5px}
+  .meta dd{margin:0;font-size:14px;font-weight:600}
+
+  .panel-links{display:flex;flex-wrap:wrap;gap:9px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:500;text-decoration:none;
+    padding:11px 15px;border-radius:11px;
+    background:#1a222d;border:1px solid var(--line);color:var(--text);
+    transition:.2s;
+  }
+  .btn:hover{background:#222c3a;border-color:#3b4a60;transform:translateY(-1px)}
+  .btn.primary{
+    background:linear-gradient(135deg,#5b7cfa,#a48cff);
+    border-color:transparent;color:#fff;font-weight:600;
+    box-shadow:0 12px 26px -16px rgba(140,150,255,.95);
+  }
+  .btn.primary:hover{box-shadow:0 16px 30px -14px rgba(140,150,255,1)}
+
+  .section-title{
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:#6f7b8d;font-weight:700;margin:4px 0 -6px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:720px){
+    .wrap{width:calc(100% - 28px)}
+    .hero{padding:34px 0 8px}
+    .toolbar{padding:26px 0 18px;flex-direction:column;align-items:stretch;gap:10px}
+    .search{width:100%}
+    .chips{flex-wrap:wrap;gap:6px}
+    .chip{flex:0 1 auto;font-size:12px;padding:7px 11px}
+    .chip .count{font-size:10px}
+    .panel{width:100%;border-left:none}
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr;gap:10px}
+    .stat{padding:14px 16px;flex-direction:row;align-items:center;gap:16px}
+    .stat-top{margin-bottom:0;flex:0 0 auto}
+    .stat-num{font-size:26px}
+    .stat-icon{width:40px;height:40px;flex:0 0 40px}
+    .stat-icon svg{width:20px;height:20px}
+    .grid{grid-template-columns:1fr;gap:14px}
+    .header-actions{gap:6px}
+    .hbtn{height:36px;padding:0 10px;font-size:12.5px}
+    .hbtn.primary span{display:none}
+    .hbtn:not(.primary) span{display:none}
+    .hbtn:not(.primary){padding:0;width:36px;justify-content:center}
+  }
+  @media (max-width:400px){
+    .meta{grid-template-columns:1fr}
+    .hbtn.primary span{display:none}
+    .hbtn.primary{padding:0;width:36px;justify-content:center}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
 </head>
 <body>
-  <nav>
-    <div class="width-800">
-      <div class="header-title">Кавунові переклади</div>
-      <div class="header-links">
-	      <div class="header-link tg">
-		      <a href="https://t.me/kavynovi_pereklady" target="_blank"><img src="telegram.svg" /></a>
-		  </div>
-		  <div class="header-link">
-		      <a href="https://send.monobank.ua/jar/5s95wNxAj1" target="_blank"><img src="gift.svg" /></a>
-		  </div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="logo">
+		<img src="images/logo.jpg" />
 	  </div>
+      <div>
+        <h1>Кавунові переклади</h1>
+        <p>Перекладач · локалізація ігор</p>
+      </div>
     </div>
-  </nav>
-  <main>
-    <h1 class="section-title">Ігри</h1>
-	<div class="projects-list">
-		<section class="project">
-		  <div class="image-bg-wrapper">
-		      <img class="image-bg" src="proj_1.jpg" />
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/1080020/Electrician_Simulator/" target="_blank">Electrician Simulator</a> та доповнення <a href="https://store.steampowered.com/app/2329870/Electrician_Simulator__Smart_Devices/" target="_blank">Smart Devices</a></div>
-			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти.</div>
-			  <!--<div class="proj-count">Кількість слів: 16738</div>--!>
-			  <div class="links">
-				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3467627445" target="_blank">Посібник Steam</a> • 
-				<a href="https://kuli.com.ua/electrician-simulator" target="_blank">Кулі</a>
-			  </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="image-bg-wrapper">
-		      <img class="image-bg" src="proj_2.jpg" />
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/751780/Forager/" target="_blank">Forager</a></div>
-			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Повністю перемальовано шрифти.</div>
-			  <!--<div class="proj-count">Кількість слів: 6684</div>--!>
-			  <div class="links">
-				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3494353891" target="_blank">Посібник Steam</a> • 
-				<a href="https://kuli.com.ua/forager" target="_blank">Кулі</a>
-			  </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="image-bg-wrapper">
-		      <img class="image-bg" src="proj_3.jpg" />
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/3431040/Thats_not_my_Neighbor/" target="_blank">That's not my Neighbor</a></div>
-			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Додана окрема українська локалізація.</div>
-			  <!--<div class="proj-count">Кількість слів: 3303</div>--!>
-			  <div class="links">
-				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3511832097" target="_blank">Посібник Steam</a> • 
-				<a href="https://kuli.com.ua/thats-not-my-neighbor" target="_blank">Кулі</a>
-			  </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="image-bg-wrapper">
-		      <img class="image-bg" src="proj_4.jpg" />
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/3483740/Cast_n_Chill/" target="_blank">Cast n Chill</a></div>
-			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти.</div>
-			  <!--<div class="proj-count">Кількість слів: 2100</div>--!>
-			  <div class="links">
-				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3518591575" target="_blank">Посібник Steam</a> • 
-				<a href="https://kuli.com.ua/cast-n-chill" target="_blank">Кулі</a>
-			  </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="image-bg-wrapper">
-		      <img class="image-bg" src="proj_5.jpg" />
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/783940/Forgotten_Hill_Mementoes/" target="_blank">Forgotten Hill Mementoes</a></div>
-			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Перероблено текстури.</div>
-			  <!--<div class="proj-count">Кількість слів: 2460</div>--!>
-			  <div class="links">
-				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3528811038" target="_blank">Посібник Steam</a> • 
-				<a href="https://kuli.com.ua/forgotten-hill-mementoes" target="_blank">Кулі</a>
-			  </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="image-bg-wrapper">
-		      <img class="image-bg" src="proj_6.jpg" />
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/1133930/Forgotten_Hill_Disillusion/" target="_blank">Forgotten Hill Disillusion</a></div>
-			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Перероблено текстури.</div>
-			  <!--<div class="proj-count">Кількість слів: 7264</div>--!>
-			  <div class="links">
-				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3535371832" target="_blank">Посібник Steam</a> • 
-				<a href="https://kuli.com.ua/forgotten-hill-disillusion" target="_blank">Кулі</a>
-			  </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="image-bg-wrapper">
-		      <img class="image-bg" src="proj_7.jpg" />
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/1425130/Forgotten_Hill_First_Steps/" target="_blank">Forgotten Hill: First Steps</a></div>
-			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Перероблено текстури.</div>
-			  <!--<div class="proj-count">Кількість слів: 4635</div>--!>
-			  <div class="links">
-				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3542760202" target="_blank">Посібник Steam</a> • 
-				<a href="https://kuli.com.ua/forgotten-hill-first-steps" target="_blank">Кулі</a>
-			  </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="image-bg-wrapper">
-		      <img class="image-bg" src="proj_8.jpg" />
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">Гра <a href="https://store.steampowered.com/app/1926170/Forgotten_Hill_Tales/" target="_blank">Forgotten Hill Tales</a></div>
-			  <div class="proj-desc">Перекладено інтерфейс та діалоги. Перероблено шрифти. Перероблено текстури.</div>
-			  <!--<div class="proj-count">Кількість слів: 0</div>--!>
-			  <div class="links">
-				<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3600837066" target="_blank">Посібник Steam</a> • 
-				<a href="https://kuli.com.ua/forgotten-hill-tales" target="_blank">Кулі</a>
-			  </div>
-		  </div>
-		</section>
-	</div>
-	
-	<h1 class="section-title stickers">Наліпки Telegram</h1>
-	<div class="projects-list stickers">
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="1.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/Spiderman_By_KavynoviPereklady" target="_blank">Людина-павук</a>
-		      </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="2.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/JoJo_By_KavynoviPereklady" target="_blank">ДжоДжо</a>
-		      </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="3.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/Jim_Carrey_By_KavynoviPereklady" target="_blank">Джим Керрі</a>
-		      </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="4.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/The_Dark_Knight_By_KavynoviPereklady" target="_blank">Темний лицар</a>
-		      </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="5.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/Baby_Groot_By_KavynoviPerek" target="_blank">Малюк Ґрут</a>
-		      </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="6.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/The_Office_By_KavynoviPereklady" target="_blank">Офіс</a>
-		      </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="7.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/One_Piece_By_KavynoviPereklady" target="_blank">Ван Піс</a>
-		      </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="9.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/Star_Wars_By_KavynoviPereklady" target="_blank">Зоряні війни</a>
-		      </div>
-		  </div>
-		</section>
-		<section class="project">
-		  <div class="video-wrapper">
-		      <video autoplay loop muted>
-			     <source src="8.webm" type="video/webm">
-			     Your browser does not support the video tag.
-			  </video>
-		  </div> 
-		  <div class="proj-info">
-			  <div class="proj-title">
-			     <a href="https://t.me/addstickers/Cartoons_By_KavynoviPereklady" target="_blank">Мультики</a>
-		      </div>
-		  </div>
-		</section>
-	</div>
-	
-	<h1 class="section-title contacts">Контакти</h1>
-    <section class="project contacts">
-	  <div class="proj-info">
-          <p>
-		      <img src="telegram.svg" />
-			  <a href="https://t.me/kavynovi_pereklady" target="_blank">Канал Telegram</a>
-	      </p>
-          <p>
-		      <img src="gift.svg" />
-		      <a href="https://send.monobank.ua/jar/5s95wNxAj1" target="_blank">Підтримати</a>
-		  </p>
-	  </div>
-    </section>
-  </main>
-  <footer>
-    &copy; 2025 Кавунові переклади. Усі права захищено.
-  </footer>
+
+    <div class="header-actions">
+      <a href="https://t.me/kavynovi_pereklady" target="_blank" class="hbtn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.7 4.3 2.9 11.6c-1.2.5-1.2 1.1 0 1.4l4.8 1.5 1.9 5.6c.2.6.4.7 1 .4l2.7-2 5.1 3.7c.9.5 1.6.2 1.8-.9l3.3-15.4c.3-1.4-.5-2-1.8-1.6zM9.3 14.6l9.4-5.9-7.7 7-.3 3.6-1.4-4.7z"/>
+        </svg>
+        <span>Telegram</span>
+      </a>
+      <a href="https://send.monobank.ua/jar/5s95wNxAj1" target="_blank" class="hbtn">
+        <svg viewBox="0 0 16 16" fill="white"><path d="M3 3V0H5C6.65685 0 8 1.34315 8 3C8 1.34315 9.34315 0 11 0H13V3H16V6H0V3H3Z" fill="white"/><path d="M1 8H7V15H1V8Z" fill="white"/><path d="M15 8H9V15H15V8Z" fill="white"/></svg>
+        <span>Підтримати</span>
+      </a>
+      <a href="https://www.youtube.com/channel/UCI8g3K_Ezn0BSAJ3q7taSAA" target="_blank" class="hbtn primary">
+		<svg viewBox="0 0 512 512"><title>ionicons-v5_logos</title><path d="M508.64,148.79c0-45-33.1-81.2-74-81.2C379.24,65,322.74,64,265,64H247c-57.6,0-114.2,1-169.6,3.6-40.8,0-73.9,36.4-73.9,81.4C1,184.59-.06,220.19,0,255.79q-.15,53.4,3.4,106.9c0,45,33.1,81.5,73.9,81.5,58.2,2.7,117.9,3.9,178.6,3.8q91.2.3,178.6-3.8c40.9,0,74-36.5,74-81.5,2.4-35.7,3.5-71.3,3.4-107Q512.24,202.29,508.64,148.79ZM207,353.89V157.39l145,98.2Z"/></svg>
+		<span>YouTube</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h2>Каталог <em>офіційних та неофіційних</em> локалізацій</h2>
+    <p>Фанатські неофіційні переклади ігор, іноді бувають офіційні. Текст, текстури, шрифти та можливо... озвучення. Нижче зібрані всі проєкти та посилання для завантаження.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <input class="search" id="search" type="search" placeholder="Пошук за назвою" aria-label="Пошук проєктів" />
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">Нічого не знайдено — спробуйте інший запит 🙂</p>
+  </section>
+</main>
+
+<div class="overlay" id="overlay"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Деталі проєкту"></aside>
+
+<script>
+/* ============================================================
+   ДАНІ
+   ============================================================ */
+const STATUS = {
+  done:     { label: 'Завершено'   },
+  progress: { label: 'У процесі'   },
+  paused:   { label: 'Призупинено' },
+  planned:  { label: 'Заплановано' }
+};
+
+/* picsum: cover = 16/7, slides = 16/9 */
+const coverImg = seed => `https://picsum.photos/seed/${seed}/800/350`;
+const slideImg = seed => `https://picsum.photos/seed/${seed}/1600/900`;
+
+const games = [
+  {
+    id: 'cast-n-chill',
+    title: 'Cast n Chill',
+    status: 'done',
+    genre: 'Піксельна графіка',
+    year: "16/05/2025",
+    platforms: 'PC',
+    words: 3003,
+    translated: 3003,
+    cover: ['#3b2f63', '#8a4f9c'],
+    image: "projects/1_Cast_n_Chill/logo.jpeg",
+    youtubeId: 'swEDohPqXi0',
+    tags: ['Текст', 'Шрифти', 'Текстури'],
+    desc: 'Затишна гра про риболовлю, де гравцям потрібно досліджувати озера, річки та моря, ловити рибу, покращувати спорядження та збирати колекцію з 50 видів риб, включаючи 13 легендарних.',
+    translationLinks: [
+      { label: 'Steam посібник', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3518591575' },
+      { label: 'КУЛІ', url: 'https://kuli.com.ua/cast-n-chill#translations' },
+      { label: 'LBK Launcher', url: 'https://lbklauncher.com/games/cast_n_chill/kavunovi-pereklady' }
+    ],
+    storeLinks: [
+      { label: 'Steam', url: 'https://store.steampowered.com/app/3483740/Cast_n_Chill/' }
+    ],
+    slides: [
+      { label: '', image: "projects/1_Cast_n_Chill/slide1.jpeg" },
+      { label: '', image: "projects/1_Cast_n_Chill/slide2.jpeg" },
+      { label: '', image: "projects/1_Cast_n_Chill/slide3.jpeg" },
+      { label: '', image: "projects/1_Cast_n_Chill/slide4.jpeg" }
+    ]
+  },
+  /*{
+    id: 'neon-drift',
+    title: 'Neon Drift',
+    status: 'progress',
+    genre: 'Racing / Arcade',
+    year: 2025,
+    platforms: 'PC · PS5',
+    words: 64200,
+    translated: 38100,
+    cover: ['#0f3b4a', '#1f9bb5'],
+    image: coverImg('neon-drift-cover'),
+    youtubeId: 'M7lc1UVf-VE',
+    tags: ['UI / HUD', 'Сленг і неологізми', 'Тестування в грі'],
+    desc: 'Аркадні перегони з неоновою естетикою. Зараз у роботі — кампанія та щоденні виклики. Основна увага на коротких динамічних репліках, які мають вкладатися в таймінги озвучення та не ламати HUD.',
+    translationLinks: [
+      { label: 'Глосарій перегонів', url: '#' },
+      { label: 'Прогрес-борд', url: '#' },
+      { label: 'Discord проєкту', url: '#' }
+    ],
+    storeLinks: [
+      { label: 'Steam (Coming Soon)', url: '#' },
+      { label: 'Epic Games Store', url: '#' }
+    ],
+    slides: [
+      { label: 'HUD у перегонах', image: slideImg('neon-drift-s1') },
+      { label: 'Меню налаштувань', image: slideImg('neon-drift-s2') },
+      { label: 'Екран результатів', image: slideImg('neon-drift-s3') }
+    ]
+  },
+  {
+    id: 'ashes-of-verdant',
+    title: 'Ashes of Verdant',
+    status: 'done',
+    genre: 'CRPG',
+    year: 2023,
+    platforms: 'PC · Mac · Linux',
+    words: 214000,
+    translated: 214000,
+    cover: ['#3d2b1a', '#a8703a'],
+    image: coverImg('ashes-of-verdant-cover'),
+    youtubeId: 'aqz-KE-bpKQ',
+    tags: ['Понад 214 000 слів', 'Діалогове дерево', 'Редакторська вичитка'],
+    desc: 'Найбільший проєкт у портфоліо: повний переклад великої рольової гри з розгалуженими діалогами. Працювала разом з редакторкою та двома тестувальниками — окремий фокус на узгодженості стилю для шести фракцій і трьох часових періодів.',
+    translationLinks: [
+      { label: 'Патчноут із локалізацією', url: '#' },
+      { label: 'Глосарій фракцій', url: '#' },
+      { label: 'Редакторські нотатки', url: '#' }
+    ],
+    storeLinks: [
+      { label: 'Steam', url: '#' },
+      { label: 'GOG', url: '#' },
+      { label: 'Epic Games Store', url: '#' }
+    ],
+    slides: [
+      { label: 'Діалогове вікно', image: slideImg('ashes-verdant-s1') },
+      { label: 'Журнал завдань', image: slideImg('ashes-verdant-s2') },
+      { label: 'Кодекс', image: slideImg('ashes-verdant-s3') }
+    ]
+  },
+  {
+    id: 'pixel-heartbeat',
+    title: 'Pixel Heartbeat',
+    status: 'progress',
+    genre: 'Visual Novel',
+    year: 2025,
+    platforms: 'PC · Android',
+    words: 45800,
+    translated: 12400,
+    cover: ['#4a1f3d', '#c0568f'],
+    image: coverImg('pixel-heartbeat-cover'),
+    youtubeId: 'M7lc1UVf-VE',
+    tags: ['Романтична лінія', 'Гендерні звертання', 'QC-вичитка'],
+    desc: 'Романтична візуальна новела з чотирма лініями персонажів. Переклад поетапний: зараз завершено спільний пролог і першу лінію. Особлива увага — природним формам звертання та збереженню характеру кожного персонажа.',
+    translationLinks: [
+      { label: 'Прогрес-борд', url: '#' },
+      { label: 'Patreon-пост про переклад', url: '#' }
+    ],
+    storeLinks: [
+      { label: 'itch.io', url: '#' },
+      { label: 'Steam (Coming Soon)', url: '#' }
+    ],
+    slides: [
+      { label: 'Пролог', image: slideImg('pixel-heartbeat-s1') },
+      { label: 'Лінія персонажа', image: slideImg('pixel-heartbeat-s2') },
+      { label: 'Екран вибору', image: slideImg('pixel-heartbeat-s3') }
+    ]
+  },
+  {
+    id: 'skarbi-pivnochi',
+    title: 'Скарби Півночі',
+    status: 'paused',
+    genre: 'Adventure',
+    year: 2024,
+    platforms: 'PC · Switch',
+    words: 87300,
+    translated: 51200,
+    cover: ['#1d3448', '#4f8ab5'],
+    image: coverImg('skarbi-pivnochi-cover'),
+    youtubeId: 'aqz-KE-bpKQ',
+    tags: ['Народні мотиви', 'Фольклорні назви', 'Очікує фінансування'],
+    desc: 'Пригодницька гра на основі північного фольклору. Проєкт призупинено за домовленістю зі студією до завершення їхнього релізу — переклад готовий приблизно на 60%, глосарій і памʼять перекладів збережені та готові до поновлення.',
+    translationLinks: [
+      { label: 'Демо-версія', url: '#' },
+      { label: 'Глосарій', url: '#' },
+      { label: 'Нотатки про фольклор', url: '#' }
+    ],
+    storeLinks: [
+      { label: 'Steam', url: '#' },
+      { label: 'Nintendo eShop', url: '#' }
+    ],
+    slides: [
+      { label: 'Локації', image: slideImg('skarbi-pivnochi-s1') },
+      { label: 'Легенди та сувої', image: slideImg('skarbi-pivnochi-s2') }
+    ]
+  },
+  {
+    id: 'starfall-tactics',
+    title: 'Starfall Tactics',
+    status: 'planned',
+    genre: 'Tactical RPG',
+    year: 2026,
+    platforms: 'PC · Xbox',
+    words: 156000,
+    translated: 0,
+    cover: ['#1a2433', '#3f5f8f'],
+    image: coverImg('starfall-tactics-cover'),
+    youtubeId: 'M7lc1UVf-VE',
+    tags: ['Попередній глосарій', 'Космічна термінологія', 'Старт: Q2 2026'],
+    desc: 'Тактична RPG у науково-фантастичному сетингу. Старт перекладу заплановано на другий квартал 2026 року. Уже підготовлено попередній глосарій кораблів, звань і технологій та узгоджено технічні вимоги до рядків.',
+    translationLinks: [
+      { label: 'Глосарій (чернетка)', url: '#' },
+      { label: 'Анонс проєкту', url: '#' }
+    ],
+    storeLinks: [
+      { label: 'Steam', url: '#' },
+      { label: 'Xbox Store', url: '#' }
+    ],
+    slides: [
+      { label: 'Інтерфейс бою', image: slideImg('starfall-tactics-s1') },
+      { label: 'Карта галактики', image: slideImg('starfall-tactics-s2') }
+    ]
+  },
+  {
+    id: 'coffee-and-chaos',
+    title: 'Coffee & Chaos',
+    status: 'done',
+    genre: 'Simulation',
+    year: 2023,
+    platforms: 'PC · iOS',
+    words: 31600,
+    translated: 31600,
+    cover: ['#3a2a1e', '#b5854f'],
+    image: coverImg('coffee-and-chaos-cover'),
+    youtubeId: 'aqz-KE-bpKQ',
+    tags: ['Короткий цикл', '2 тижні', 'Гумор і каламбури'],
+    desc: 'Затишний симулятор кавʼярні. Невеликий обсяг, але насичений гумором текст — багато каламбурів і відсилань, які довелося адаптувати, а не перекладати буквально. Проєкт завершено за два тижні від старту до релізу.',
+    translationLinks: [
+      { label: 'Кейс-стаді', url: '#' },
+      { label: 'Глосарій кавових термінів', url: '#' }
+    ],
+    storeLinks: [
+      { label: 'Steam', url: '#' },
+      { label: 'App Store', url: '#' }
+    ],
+    slides: [
+      { label: 'Інтерфейс кавʼярні', image: slideImg('coffee-and-chaos-s1') },
+      { label: 'Рецепти', image: slideImg('coffee-and-chaos-s2') }
+    ]
+  },
+  {
+    id: 'iron-requiem',
+    title: 'Iron Requiem',
+    status: 'progress',
+    genre: 'Souls-like',
+    year: 2025,
+    platforms: 'PC · PS5 · Xbox',
+    words: 118900,
+    translated: 76400,
+    cover: ['#2b2b33', '#7a5f8f'],
+    image: coverImg('iron-requiem-cover'),
+    youtubeId: 'M7lc1UVf-VE',
+    tags: ['Описи предметів', 'Темний сетинг', 'Лор у фрагментах'],
+    desc: 'Темний екшн із великою кількістю текстових описів предметів, які формують лор. Перекладено 64%: основні сюжетні діалоги готові, у роботі — кодекс, описи зброї та досягнення. Працюю над єдиним тоном оповіді.',
+    translationLinks: [
+      { label: 'Прогрес-борд', url: '#' },
+      { label: 'Wiki перекладу', url: '#' },
+      { label: 'QC-звіт', url: '#' }
+    ],
+    storeLinks: [
+      { label: 'Steam (Early Access)', url: '#' },
+      { label: 'PlayStation Store', url: '#' },
+      { label: 'Xbox Store', url: '#' }
+    ],
+    slides: [
+      { label: 'Опис предмета', image: slideImg('iron-requiem-s1') },
+      { label: 'Діалог з босом', image: slideImg('iron-requiem-s2') },
+      { label: 'Меню кодексу', image: slideImg('iron-requiem-s3') }
+    ]
+  }*/
+];
+
+/* ============================================================
+   УТИЛІТИ
+   ============================================================ */
+const fmt = n => n.toLocaleString('uk-UA');
+const pct = g => g.words ? Math.round((g.translated / g.words) * 100) : 0;
+
+const grid     = document.getElementById('grid');
+const chipsEl  = document.getElementById('chips');
+const search   = document.getElementById('search');
+const emptyEl  = document.getElementById('empty');
+const panel    = document.getElementById('panel');
+const overlay  = document.getElementById('overlay');
+const statsEl  = document.getElementById('stats');
+
+let activeFilter = 'all';
+let query = '';
+
+/* ---------- Анімовані блоки статистики ---------- */
+function animateCount(el, target, duration = 1100){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || target === 0){
+    el.textContent = target.toLocaleString('uk-UA');
+    return;
+  }
+  const start = performance.now();
+  const tick = now => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(target * eased).toLocaleString('uk-UA');
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = target.toLocaleString('uk-UA');
+  };
+  requestAnimationFrame(tick);
+}
+
+(function renderStats(){
+  const total = games.length;
+  const done  = games.filter(g => g.status === 'done').length;
+  const wip   = games.filter(g => g.status === 'progress').length;
+
+  const items = [
+    {
+      value: total,
+      label: 'Загальна кількість у портфоліо',
+      accent: '#7aa2ff',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 2.5 7.2 12 11.9l9.5-4.7L12 2.5Z"/><path d="m2.5 12 9.5 4.7 9.5-4.7"/><path d="m2.5 16.8 9.5 4.7 9.5-4.7"/></svg>'
+    },
+    {
+      value: done,
+      label: 'Завершених проєктів',
+      accent: '#4ade80',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>'
+    },
+    {
+      value: wip,
+      label: 'Проєктів у роботі',
+      accent: '#fbbf24',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+    }
+  ];
+
+  statsEl.innerHTML = items.map(it => `
+    <div class="stat" style="--sc:${it.accent}">
+      <div class="stat-top">
+        <div class="stat-icon">${it.icon}</div>
+        <b class="stat-num" data-value="${it.value}">0</b>
+      </div>
+      <span class="stat-label">${it.label}</span>
+    </div>`).join('');
+
+  statsEl.querySelectorAll('.stat-num').forEach((el, i) => {
+    setTimeout(() => animateCount(el, +el.dataset.value), 140 + i * 130);
+  });
+})();
+
+/* ---------- Фільтри ---------- */
+(function renderChips(){
+  const items = [{ key: 'all', label: 'Усі' }].concat(
+    Object.entries(STATUS).map(([key, v]) => ({ key, label: v.label }))
+  );
+  chipsEl.innerHTML = items.map(it => {
+    const count = it.key === 'all' ? games.length : games.filter(g => g.status === it.key).length;
+    return `<button class="chip${it.key === 'all' ? ' active' : ''}" data-filter="${it.key}">
+      ${it.label}<span class="count">${count}</span>
+    </button>`;
+  }).join('');
+
+  chipsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    [...chipsEl.children].forEach(c => c.classList.toggle('active', c === btn));
+    renderGrid();
+  });
+})();
+
+/* ---------- Рендер сітки ---------- */
+function cardHTML(g){
+  const p = pct(g);
+  const links = (g.translationLinks || []).filter(l => l.label && l.url);
+
+  return `
+  <article class="card" data-id="${g.id}" data-status="${g.status}" tabindex="0" role="button"
+           aria-label="Відкрити деталі: ${g.title}">
+    <div class="cover" style="--c1:${g.cover[0]};--c2:${g.cover[1]}">
+      <img src="${g.image}" alt="Обкладинка ${g.title}" loading="lazy"
+           onerror="this.style.display='none'">
+      <div class="cover-shade"></div>
+      <span class="badge" data-status="${g.status}"><i></i>${STATUS[g.status].label}</span>
+
+      <span class="open-pill">
+        Детальніше
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </span>
+    </div>
+
+    <div class="card-body">
+      <h3>${g.title}</h3>
+      <p class="sub">${g.genre} · ${g.year}</p>
+      <div class="row">
+        <span>${fmt(g.translated)} / ${fmt(g.words)} слів</span>
+        <b>${p}%</b>
+      </div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      ${links.length ? `<div class="links">
+        ${links.map(l => `<a class="link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+      </div>` : ''}
+    </div>
+  </article>`;
+}
+
+function renderGrid(){
+  const q = query.trim().toLowerCase();
+  const list = games.filter(g => {
+    const okFilter = activeFilter === 'all' || g.status === activeFilter;
+    const okQuery  = !q || g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q);
+    return okFilter && okQuery;
+  });
+
+  grid.innerHTML = list.map(cardHTML).join('');
+  emptyEl.classList.toggle('show', list.length === 0);
+}
+
+grid.addEventListener('click', e => {
+  if (e.target.closest('.link')) return;
+  const card = e.target.closest('.card');
+  if (card) openPanel(card.dataset.id);
+});
+
+grid.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.card');
+  if (card){ e.preventDefault(); openPanel(card.dataset.id); }
+});
+
+search.addEventListener('input', e => { query = e.target.value; renderGrid(); });
+
+/* ---------- Панель деталей ---------- */
+let slideIndex = 0;
+let slideCount = 0;
+let lastFocused = null;
+
+function linksBlock(title, links, primaryFirst){
+  const valid = (links || []).filter(l => l.label && l.url);
+  if (!valid.length) return '';
+  return `
+    <p class="section-title">${title}</p>
+    <div class="panel-links">
+      ${valid.map((l, i) =>
+        `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`
+      ).join('')}
+    </div>`;
+}
+
+function openPanel(id){
+  const g = games.find(x => x.id === id);
+  if (!g) return;
+
+  lastFocused = document.activeElement;
+  slideIndex = 0;
+
+  // перший слайд — трейлер з YouTube (якщо є)
+  const allSlides = g.youtubeId
+    ? [{ type: 'video', videoId: g.youtubeId, label: 'Трейлер' }, ...g.slides]
+    : g.slides;
+  slideCount = allSlides.length;
+
+  const p = pct(g);
+
+  panel.innerHTML = `
+    <button class="close-btn" id="closeBtn" aria-label="Закрити панель">✕</button>
+    <div class="panel-scroll">
+      <div class="slider" id="slider">
+        <div class="slider-track" id="track">
+          ${allSlides.map(s => `
+            <div class="slide${s.type === 'video' ? ' is-video' : ''}">
+              ${s.type === 'video'
+                ? `<iframe src="https://www.youtube.com/embed/${s.videoId}" title="Огляд ${g.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                : `<img src="${s.image}" alt="${s.label}" loading="lazy" onerror="this.style.display='none'">`}
+            </div>`).join('')}
+        </div>
+        ${slideCount > 1 ? `
+          <button class="nav prev" id="prevBtn" aria-label="Попередній слайд">‹</button>
+          <button class="nav next" id="nextBtn" aria-label="Наступний слайд">›</button>
+          <div class="dots" id="dots">
+            ${allSlides.map((_, i) => `<button class="dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="Слайд ${i + 1}"></button>`).join('')}
+          </div>` : ''}
+      </div>
+
+      <div class="panel-body">
+        <span class="status-pill" data-status="${g.status}"><i></i>${STATUS[g.status].label}</span>
+        <h2>${g.title}</h2>
+        <p class="panel-sub">${g.genre} · ${g.year} · ${g.platforms}</p>
+
+        <div class="big-progress">
+          <div class="row"><span>Прогрес перекладу</span><b>${p}%</b></div>
+          <div class="bar" data-status="${g.status}"><i style="width:${p}%"></i></div>
+        </div>
+
+        <p class="desc">${g.desc}</p>
+
+        <div class="tags">${g.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+
+        <dl class="meta">
+          <div><dt>Слів усього</dt><dd>${fmt(g.words)}</dd></div>
+          <div><dt>Перекладено</dt><dd>${fmt(g.translated)}</dd></div>
+          <div><dt>Платформи</dt><dd>${g.platforms}</dd></div>
+          <div><dt>Рік</dt><dd>${g.year}</dd></div>
+        </dl>
+
+        ${linksBlock('Посилання на переклад', g.translationLinks, false)}
+		${linksBlock('Гра в магазинах', g.storeLinks, true)}
+      </div>
+    </div>
+  `;
+
+  initSlider();
+  panel.querySelector('#closeBtn').addEventListener('click', closePanel);
+
+  panel.classList.add('open');
+  overlay.classList.add('open');
+  document.body.classList.add('locked');
+  panel.setAttribute('aria-hidden', 'false');
+
+  setTimeout(() => panel.querySelector('#closeBtn').focus(), 60);
+}
+
+function initSlider(){
+  const track  = panel.querySelector('#track');
+  const dots   = [...panel.querySelectorAll('.dot')];
+  const slider = panel.querySelector('#slider');
+  if (!track) return;
+
+  const pauseCurrent = () => {
+    const currentSlide = panel.querySelectorAll('.slide')[slideIndex];
+    const iframe = currentSlide?.querySelector('iframe');
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage(
+        '{"event":"command","func":"pauseVideo","args":""}', '*'
+      );
+    }
+  };
+
+  const go = i => {
+    pauseCurrent();
+    slideIndex = (i + slideCount) % slideCount;
+    track.style.transform = `translateX(${-slideIndex * 100}%)`;
+    dots.forEach((d, k) => d.classList.toggle('active', k === slideIndex));
+  };
+
+  panel.querySelector('#prevBtn')?.addEventListener('click', () => go(slideIndex - 1));
+  panel.querySelector('#nextBtn')?.addEventListener('click', () => go(slideIndex + 1));
+  dots.forEach(d => d.addEventListener('click', () => go(+d.dataset.i)));
+
+  let x0 = null;
+  slider.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) go(slideIndex + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+
+  panel._goSlide = go;
+}
+
+function closePanel(){
+  // пауза відео перед закриттям
+  const iframe = panel.querySelector('.slide iframe');
+  if (iframe && iframe.contentWindow){
+    iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+  }
+  panel.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.classList.remove('locked');
+  panel.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    if (!panel.classList.contains('open')) panel.innerHTML = '';
+  }, 400);
+  if (lastFocused && lastFocused.focus) lastFocused.focus();
+}
+
+overlay.addEventListener('click', closePanel);
+
+document.addEventListener('keydown', e => {
+  if (!panel.classList.contains('open')) return;
+  if (e.key === 'Escape') closePanel();
+  if (e.key === 'ArrowRight' && panel._goSlide) panel._goSlide(slideIndex + 1);
+  if (e.key === 'ArrowLeft'  && panel._goSlide) panel._goSlide(slideIndex - 1);
+});
+
+/* щоб демо-посилання "#" не стрибали нагору */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#"]');
+  if (a) e.preventDefault();
+});
+
+/* ---------- Старт ---------- */
+renderGrid();
+</script>
 </body>
 </html>
